@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --color-brand: #2756fe;
+  --color-brand-dark: #0e37ca;
+  --color-surface: #f7f7f7;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@keyframes access-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.access-card-enter {
+  animation: access-card-enter 300ms ease-in-out;
+}
+
+.access-column-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.access-column-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.scroll-thumb {
+  transform-origin: center center;
+  will-change: top, height;
+}
+
+.section-label {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #000;
+}
+
+.section-copy {
+  font-size: 16px;
+  font-weight: 300;
+  color: #000;
+}
+
+.status-lamp {
+  position: relative;
+  transition:
+    background 450ms ease-in-out,
+    box-shadow 450ms ease-in-out;
+}
+
+.status-lamp--on {
+  background: radial-gradient(
+    circle at 35% 30%,
+    #bbf7d0 0%,
+    #4ade80 45%,
+    #22c55e 100%
+  );
+  box-shadow:
+    0 0 8px 3px rgba(74, 222, 128, 0.7),
+    0 0 20px 8px rgba(74, 222, 128, 0.45),
+    0 0 36px 14px rgba(74, 222, 128, 0.2),
+    inset 0 2px 6px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 6px rgba(34, 197, 94, 0.35);
+}
+
+.status-lamp--off {
+  background: radial-gradient(
+    circle at 35% 30%,
+    #e5e7eb 0%,
+    #d1d5db 55%,
+    #9ca3af 100%
+  );
+  box-shadow:
+    0 0 6px 2px rgba(156, 163, 175, 0.25),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.module-toggle__knob {
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+  transform: translateY(-50%) translateX(0);
+  transition: transform 450ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.module-toggle__knob[data-active='true'] {
+  transform: translateY(-50%) translateX(48px);
+}
+
+.module-toggle__label {
+  position: absolute;
+  top: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  color: #000;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 250ms ease-in-out;
+  pointer-events: none;
+}
+
+.module-toggle__label--on {
+  left: 13px;
+}
+
+.module-toggle__label--off {
+  right: 13px;
+}
+
+.module-toggle__label--visible {
+  opacity: 1;
+  transition-delay: 120ms;
+}
+
+.search-field__track {
+  isolation: isolate;
+}
+
+.search-field__icon {
+  transform: translateY(-50%) scale(1);
+  transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-field:hover .search-field__icon {
+  transform: translateY(-50%) scale(1.2);
+}
+
+.search-field__shine {
+  position: absolute;
+  top: 0;
+  left: -75%;
+  z-index: 2;
+  width: 45%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0) 22%,
+    rgba(255, 255, 255, 0.55) 42%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 255, 255, 0.55) 58%,
+    rgba(255, 255, 255, 0) 78%,
+    transparent 100%
+  );
+  transform: skewX(-28deg);
+}
+
+.search-field__track:hover .search-field__shine {
+  opacity: 1;
+  animation: search-shine-sweep 1200ms ease-in-out;
+}
+
+@keyframes search-shine-sweep {
+  from {
+    left: -75%;
+  }
+  to {
+    left: 125%;
+  }
+}
+
+.save-button {
+  background-color: var(--color-brand-dark);
+  background-image: linear-gradient(
+    180deg,
+    #3a68ff 0%,
+    var(--color-brand) 42%,
+    var(--color-brand-dark) 100%
+  );
+  background-size: 100% 220%;
+  background-position: 0% 0%;
+  box-shadow: 0 1px 2px rgba(14, 55, 202, 0.1);
+  transition:
+    background-position 320ms ease,
+    box-shadow 320ms ease,
+    transform 180ms ease;
+}
+
+.save-button:hover:not(:disabled) {
+  background-position: 0% 18%;
+  box-shadow: 0 4px 12px rgba(14, 55, 202, 0.18);
+}
+
+.save-button:active:not(:disabled) {
+  background-position: 0% 24%;
+  box-shadow: 0 2px 8px rgba(14, 55, 202, 0.14);
+  transform: scale(0.985);
+}
+
+.save-button:disabled {
+  box-shadow: none;
+}
